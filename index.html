@@ -49,14 +49,21 @@
 
   <main class="trang">
 
-    <header class="mo-dau">
+    <header class="mo-dau" id="mo-dau">
+      <div class="mo-dau-khung">
+      <div class="anh-dau-nen" id="anh-dau-nen" aria-hidden="true"><img alt=""><img alt=""></div>
+      <img class="anh-dau" id="anh-dau" alt="Ảnh cưới" hidden>
+      <div class="mo-dau-chu">
       <img class="logo" id="logo" alt="L &amp; M" width="688" height="580" hidden>
+      <p class="dong-dau" id="dong-dau" hidden></p>
       <svg class="hoa-van" viewBox="0 0 120 12" aria-hidden="true">
         <path d="M0 6h44M76 6h44" stroke="currentColor" stroke-width=".8"/>
         <path d="M60 1.5 64.5 6 60 10.5 55.5 6z" fill="none" stroke="currentColor" stroke-width=".8"/>
         <circle cx="50" cy="6" r="1" fill="currentColor"/>
         <circle cx="70" cy="6" r="1" fill="currentColor"/>
       </svg>
+      </div>
+      </div>
     </header>
 
     <!-- 1. Các khung thiệp -->
@@ -64,7 +71,38 @@
       <div class="ds-khung" id="ds-khung"></div>
     </section>
 
-    <!-- 2. Xác nhận tham dự (chỉ hiện khi đã khai báo Google Form trong config.js) -->
+    <!-- 2. Địa điểm -->
+    <section class="phan" id="dia-diem">
+      <div class="tieu-de cuon">
+        <h2>Địa điểm tổ chức</h2>
+        <svg class="hoa-van" viewBox="0 0 120 12" aria-hidden="true">
+          <path d="M0 6h44M76 6h44" stroke="currentColor" stroke-width=".8"/>
+          <path d="M60 1.5 64.5 6 60 10.5 55.5 6z" fill="none" stroke="currentColor" stroke-width=".8"/>
+          <circle cx="50" cy="6" r="1" fill="currentColor"/>
+          <circle cx="70" cy="6" r="1" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <div class="the cuon">
+        <p class="chu-nho dd-thoi-gian" id="dd-thoi-gian"></p>
+        <p class="dd-ten" id="dd-ten"></p>
+        <p class="dd-sanh" id="dd-sanh"></p>
+        <p class="dd-dia-chi" id="dd-dia-chi"></p>
+        <div class="ban-do">
+          <iframe id="dd-map" title="Bản đồ nơi tổ chức" loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+        <a class="nut" id="dd-chi-duong" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 12 3.5 6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          Chỉ đường
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. Xác nhận tham dự (chỉ hiện khi đã khai báo Google Form trong config.js) -->
     <section class="phan" id="xac-nhan" hidden>
       <div class="tieu-de cuon">
         <h2>Xác nhận tham dự</h2>
@@ -132,11 +170,11 @@
       </div>
     </section>
 
-    <!-- 3. Album ảnh cưới (cuộn ngang) -->
+    <!-- 4. Album ảnh cưới (cuộn ngang) -->
     <section class="phan" id="album">
       <div class="tieu-de cuon">
-        <p class="chu-nho">Những khoảnh khắc hạnh phúc</p>
-        <h2>Album ảnh cưới</h2>
+        <p class="chu-nho">Những khoảnh khắc hạnh phúc của</p>
+        <h2>Minh và Linh</h2>
         <svg class="hoa-van" viewBox="0 0 120 12" aria-hidden="true">
           <path d="M0 6h44M76 6h44" stroke="currentColor" stroke-width=".8"/>
           <path d="M60 1.5 64.5 6 60 10.5 55.5 6z" fill="none" stroke="currentColor" stroke-width=".8"/>
@@ -149,37 +187,6 @@
         <button type="button" id="da-truoc" aria-label="Ảnh trước">&lsaquo;</button>
         <span id="da-dem" aria-live="off"></span>
         <button type="button" id="da-sau" aria-label="Ảnh sau">&rsaquo;</button>
-      </div>
-    </section>
-
-    <!-- 4. Địa điểm -->
-    <section class="phan" id="dia-diem">
-      <div class="tieu-de cuon">
-        <h2>Địa điểm tổ chức</h2>
-        <svg class="hoa-van" viewBox="0 0 120 12" aria-hidden="true">
-          <path d="M0 6h44M76 6h44" stroke="currentColor" stroke-width=".8"/>
-          <path d="M60 1.5 64.5 6 60 10.5 55.5 6z" fill="none" stroke="currentColor" stroke-width=".8"/>
-          <circle cx="50" cy="6" r="1" fill="currentColor"/>
-          <circle cx="70" cy="6" r="1" fill="currentColor"/>
-        </svg>
-      </div>
-
-      <div class="the cuon">
-        <p class="chu-nho dd-thoi-gian" id="dd-thoi-gian"></p>
-        <p class="dd-ten" id="dd-ten"></p>
-        <p class="dd-sanh" id="dd-sanh"></p>
-        <p class="dd-dia-chi" id="dd-dia-chi"></p>
-        <div class="ban-do">
-          <iframe id="dd-map" title="Bản đồ nơi tổ chức" loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        </div>
-        <a class="nut" id="dd-chi-duong" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-            <path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 12 3.5 6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
-          </svg>
-          Chỉ đường
-        </a>
       </div>
     </section>
 

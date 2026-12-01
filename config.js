@@ -7,6 +7,11 @@ window.THIEP = {
   //  logo-lm-vang.png: vàng ánh kim (đang dùng); logo-lm.png: bản xám gốc
   logo: "images/logo-lm-vang.png",
 
+  // Ảnh lớn ở đầu thiệp (hiện ngay sau khi mở thiệp); logo trắng ngà đặt trên ảnh, phía dưới.
+  //  Ảnh gốc: Thiep/MAN_7044.jpg, cắt bỏ 8% sàn trắng ở đáy, thu nhỏ cạnh dài 1600 px. Để "" thì đầu trang chỉ có logo như cũ.
+  anhDau: "images/anh-dau.jpg",
+  dongDau: "We are getting married",   // dòng chữ nhỏ dưới logo trên ảnh đầu ("" thì không hiện)
+
   // 0) MÀN MỞ THIỆP + NHẠC + ĐÔI BÚP BÊ
   //    bat: true thì khách vào link thấy màn "Mở thiệp" trước; chạm vào thì hai búp bê bước lại
   //    gần nhau, pháo hoa nổ, nhạc bắt đầu, và ở cuối thiệp có đôi búp bê đung đưa theo nhạc.
@@ -89,17 +94,6 @@ window.THIEP = {
     "images/gallery/07.jpg",
     "images/gallery/08.jpg",
     "images/gallery/09.jpg",
-    "images/gallery/10.jpg",
-    "images/gallery/11.jpg",
-    "images/gallery/12.jpg",
-    "images/gallery/13.jpg",
-    "images/gallery/14.jpg",
-    "images/gallery/15.jpg",
-    "images/gallery/16.jpg",
-    "images/gallery/17.jpg",
-    "images/gallery/18.jpg",
-    "images/gallery/19.jpg",
-    "images/gallery/20.jpg",
   ],
 
   // Dòng chữ cuối trang (để "" thì không hiện)

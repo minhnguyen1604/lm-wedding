@@ -92,6 +92,102 @@ body {
 }
 .logo[hidden] { display: none; }
 
+/* ---------- Ảnh lớn đầu thiệp (config: anhDau) ---------- */
+/* Ảnh tràn hết bề ngang cột thiệp. Đáy ảnh không chuyển sang một màu cố định mà tan vào chính nó:
+   phía sau là bản sao ảnh làm nhoè + bản lật ngược nối xuống dưới, nên dải chuyển mang đúng màu
+   cỏ hoa dưới chân, rồi mới mờ dần lộ nền thiệp. Logo + dòng chữ nằm ở chỗ ảnh tan. */
+.mo-dau.co-anh {
+  --cao-anh: min(100vh, calc(min(100vw, var(--rong)) * 1.5));
+  --cao-anh: min(100svh, calc(min(100vw, var(--rong)) * 1.5));
+  --dai-noi: 150px;
+  margin: 0 calc(-1 * var(--le)) 8px;
+  padding: 0;
+  text-shadow: none;
+}
+.co-anh .mo-dau-khung {
+  position: relative;
+  height: calc(var(--cao-anh) + var(--dai-noi));
+  overflow: hidden;
+}
+.anh-dau-nen { display: none; }
+.co-anh .anh-dau-nen {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: -30px;
+  right: -30px;
+  height: calc(var(--cao-anh) * 2);
+  filter: blur(14px) saturate(1.08);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--cao-anh) + 10px), transparent calc(var(--cao-anh) + var(--dai-noi)));
+          mask-image: linear-gradient(to bottom, #000 calc(var(--cao-anh) + 10px), transparent calc(var(--cao-anh) + var(--dai-noi)));
+}
+.anh-dau-nen img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: var(--cao-anh);
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+.anh-dau-nen img + img {
+  top: var(--cao-anh);
+  transform: scaleY(-1);   /* lật ngược: phần cỏ hoa dưới chân kéo dài xuống dải chuyển */
+}
+.anh-dau {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--cao-anh);
+  object-fit: cover;
+  object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+}
+.anh-dau[hidden] { display: none; }
+.co-anh .mo-dau-chu {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--dai-noi) - 64px);
+  padding: 0 20px;
+}
+/* Logo + dòng chữ trắng ngà, phía sau có quầng tối rất nhẹ để nổi trên nền hoa cỏ nhoè */
+.co-anh .mo-dau-chu::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 52%;
+  width: 340px;
+  height: 220px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(40, 36, 22, .32), rgba(40, 36, 22, 0));
+  pointer-events: none;
+}
+.co-anh .logo {
+  width: 118px;
+  filter: brightness(0) invert(.97) sepia(.15) drop-shadow(0 1px 6px rgba(0, 0, 0, .35));
+}
+.co-anh .hoa-van { display: none; }
+.dong-dau {
+  margin: 10px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .38em;
+  text-transform: uppercase;
+  color: #fbf6ea;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .45);
+}
+.dong-dau[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .co-anh .anh-dau { animation: anh-dau-tho 9s ease-out both; }
+}
+@keyframes anh-dau-tho { from { transform: scale(1.06); } to { transform: scale(1); } }
+
 /* Quầng sáng kem quanh chữ nằm trực tiếp trên nền hoa, cho dễ đọc */
 .mo-dau, .tieu-de, .ket {
   text-shadow: 0 0 6px var(--kem), 0 0 14px var(--kem), 0 0 22px var(--kem);

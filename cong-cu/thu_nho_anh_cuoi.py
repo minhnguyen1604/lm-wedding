@@ -15,33 +15,21 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 GOC = Path(__file__).resolve().parent.parent
-NGUON = Path(sys.argv[1]) if len(sys.argv) > 1 else GOC / "Thiep"   # bộ 20 ảnh mới; bộ 15 ảnh trước ở nguon/anh-cuoi-moi
+NGUON = Path(sys.argv[1]) if len(sys.argv) > 1 else GOC / "Thiep"   # hoặc truyền đường dẫn, vd. ~/OneDrive/Desktop/Thiep
 DICH = GOC / "images" / "gallery"
 
-# Thứ tự album: 20 ảnh của bộ ảnh mới (2026-11-23), đúng thứ tự gia đình gửi.
-# Ảnh gốc (~20 MB/ảnh) nằm trong Thiep/ của thư mục thiepcuoi-online, không đưa lên GitHub; các repo khác chép
-# images/gallery/ sang là xong. Bộ ảnh trước ở nguon/anh-cuoi-moi/ và nguon/anh-cuoi/ (chạy kèm đường dẫn để dùng lại,
-# khi đó sửa THU_TU cho khớp tên file).
+# Thứ tự album: 9 ảnh (2026-12-01), đúng thứ tự gia đình chọn.
+# Ảnh gốc nằm trong Desktop/Thiep/, không đưa lên GitHub; các repo khác chép images/gallery/ sang là xong.
+# Bộ 20 ảnh trước (2026-11-23) cũng lấy từ Thiep/; xem lịch sử git của file này để dùng lại.
 THU_TU = [
-    "MAN_8554.jpg",
-    "MAN_9415.jpg",
-    "MAN_8367.jpg",
-    "MAN_9064.jpg",
     "MAN_8452.jpg",
     "MAN_9503.jpg",
-    "MAN_9420.jpg",
-    "MAN_9367.jpg",
-    "MAN_8349.jpg",
-    "MAN_8058.jpg",
-    "MAN_7044.jpg",
-    "MAN_8209.jpg",
-    "TAN_0301.jpg",
-    "TAN_0378.jpg",
+    "MAN_8613.jpg",
+    "MAN_9064.jpg",
     "MAN_0139.jpg",
-    "MAN_0475.jpg",
-    "TAN_0901.jpg",
-    "MAN_9559.jpg",
+    "TAN_0378.jpg",
     "MAN_9604.jpg",
+    "MAN_8209.jpg",
     "MAN_9644.jpg",
 ]
 

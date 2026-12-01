@@ -11,6 +11,17 @@
     $("logo").src = C.logo;
     $("logo").hidden = false;
   }
+  // Ảnh lớn đầu thiệp: logo + dòng chữ nhỏ nằm trên ảnh
+  if (C.anhDau) {
+    $("anh-dau").src = C.anhDau;
+    $("anh-dau").hidden = false;
+    Array.prototype.forEach.call($("anh-dau-nen").children, function (im) { im.src = C.anhDau; });
+    $("mo-dau").classList.add("co-anh");
+    if (C.dongDau) {
+      $("dong-dau").textContent = C.dongDau;
+      $("dong-dau").hidden = false;
+    }
+  }
   $("loi-ket").textContent = C.loiKet || "";
 
   /* ---------- Hiện dần khi cuộn ---------- */

@@ -18,7 +18,7 @@ GOC = Path(__file__).resolve().parent.parent
 NGUON = Path(sys.argv[1]) if len(sys.argv) > 1 else GOC / "Thiep"   # hoặc truyền đường dẫn, vd. ~/OneDrive/Desktop/Thiep
 DICH = GOC / "images" / "gallery"
 
-# Thứ tự album: 14 ảnh (2026-12-12): ảnh hai người trước, mở đầu bằng ảnh quầy bar tường cam (MAN_0139),
+# Thứ tự album: 15 ảnh (2026-12-12): ảnh hai người trước, mở đầu bằng ảnh quầy bar tường cam (MAN_0139),
 # ảnh một người (chú rể, cô dâu) xuống cuối. Thêm ảnh mới thì vẫn giữ quy tắc này.
 # Thứ tự gia đình chọn lúc đầu (2026-12-01, 9 ảnh) xem lịch sử git.
 # Ảnh gốc nằm trong Desktop/Thiep/, không đưa lên GitHub; các repo khác chép images/gallery/ sang là xong.
@@ -35,6 +35,7 @@ THU_TU = [
     "MAN_7730.jpg",
     "TAN_0106.jpg",
     "TAN_0301.jpg",
+    "MAN_9559.jpg",
     # một người
     "MAN_8452.jpg",
     "MAN_9503.jpg",
